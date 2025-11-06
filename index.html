@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="小智AI - 智能对话助手">
+    <title>小智AI对话</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="navbar">
+        <div class="navbar-content">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <img src="assets/xiaozhi.png" alt="小智AI Logo" class="logo-image">
+                </div>
+                <h1 class="logo-text">小智AI</h1>
+            </div>
+            <nav class="nav-links">
+                <button id="settingsBtn" class="settings-btn" title="设置 API 密钥">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 12.5C11.3807 12.5 12.5 11.3807 12.5 10C12.5 8.61929 11.3807 7.5 10 7.5C8.61929 7.5 7.5 8.61929 7.5 10C7.5 11.3807 8.61929 12.5 10 12.5Z" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M16.25 10C16.25 10.625 16.75 11.125 17.375 11.25L17.875 11.375C18.375 11.5 18.75 11.875 18.875 12.375L19 13C19.125 13.5 19 14 18.625 14.375L18.25 14.75C17.75 15.25 17.75 16 18.25 16.5L18.625 16.875C19 17.25 19.125 17.875 19 18.375L18.875 19C18.75 19.5 18.375 19.875 17.875 20L17.375 20.125C16.75 20.25 16.25 20.75 16.25 21.375V22C16.25 22.625 15.75 23.125 15.125 23.125H14.375C13.75 23.125 13.25 22.625 13.25 22V21.375C13.25 20.75 12.75 20.25 12.125 20.125L11.625 20C11.125 19.875 10.75 19.5 10.625 19L10.5 18.375C10.375 17.875 10.5 17.375 10.875 17L11.25 16.625C11.75 16.125 11.75 15.375 11.25 14.875L10.875 14.5C10.5 14.125 10.375 13.5 10.5 13L10.625 12.375C10.75 11.875 11.125 11.5 11.625 11.375L12.125 11.25C12.75 11.125 13.25 10.625 13.25 10V9.375C13.25 8.75 13.75 8.25 14.375 8.25H15.125C15.75 8.25 16.25 8.75 16.25 9.375V10Z" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </button>
+                <button id="officialWebBtn" class="official-btn">
+                    <span>前往官网</span>
+                    <svg class="arrow-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main-container">
+        <!-- 聊天消息区域 -->
+        <div class="chat-container">
+            <div id="chatMessages" class="chat-messages">
+                <!-- 欢迎消息 -->
+                <div class="message ai-message welcome-message">
+                    <div class="message-avatar ai-avatar">
+                        <img src="assets/xiaozhi.png" class="logo-image">
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            <h2>欢迎使用小智AI对话</h2>
+                            <p>您好！我是小智，您的智能助手。有什么我可以帮助您的吗？</p>
+                            <div class="feature-tags">
+                                <span class="tag">智能对话</span>
+                                <span class="tag">实时响应</span>
+                                <span class="tag">DeepSeek驱动</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        class="message-input" 
+                        placeholder="输入您的问题..." 
+                        rows="1"
+                        maxlength="2000"
+                    ></textarea>
+                    <button id="sendBtn" class="send-btn" title="发送消息">
+                        <svg class="send-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M18 2L9 11M18 2L12 18L9 11M18 2L2 8L9 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="input-footer">
+                    <span class="footer-text">支持 Markdown 格式 • 按 Enter 发送，Shift+Enter 换行</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 加载动画 -->
+    <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+        <div class="loading-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <!-- API 密钥设置模态框 -->
+    <div id="settingsModal" class="modal" style="display: none;">
+        <div class="modal-content settings-modal-content">
+            <div class="modal-header">
+                <h3>⚙️ API 密钥设置</h3>
+                <button class="modal-close" id="settingsModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-info">
+                    <p>💡 请输入您的 DeepSeek API 密钥以使用对话功能</p>
+                    <p class="settings-hint">密钥将安全保存在您的浏览器本地，不会上传到服务器</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="apiKeyInput">API 密钥</label>
+                    <div class="input-with-toggle">
+                        <input type="password" id="apiKeyInput" class="api-key-input" 
+                               placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+                        <button type="button" id="toggleApiKeyBtn" class="toggle-visibility-btn" title="显示/隐藏密钥">
+                            <svg class="eye-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 7C8.34315 7 7 8.34315 7 10C7 11.6569 8.34315 13 10 13C11.6569 13 13 11.6569 13 10C13 8.34315 11.6569 7 10 7Z" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M10 3C5 3 1.73 7.11 1 10C1.73 12.89 5 17 10 17C15 17 18.27 12.89 19 10C18.27 7.11 15 3 10 3Z" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <small class="input-hint">
+                        没有密钥？ 
+                        <a href="https://platform.deepseek.com/" target="_blank" rel="noopener">前往获取 →</a>
+                    </small>
+                </div>
+
+                <div class="api-key-status" id="apiKeyStatus" style="display: none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn-secondary" id="testApiBtn">测试连接</button>
+                <button class="modal-btn" id="saveApiKeyBtn">保存设置</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
